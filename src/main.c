@@ -159,6 +159,8 @@ static void outline(GfxImage *im, uint32_t rgb) {
 // Text, in the 7 x 9 pixel font of art.h, with an outline
 // ---------------------------------------------------------------------------
 static const Glyph *find_glyph(char c) {
+  if (c >= 'a' && c <= 'z')
+    c = (char)(c - 'a' + 'A');
   for (size_t i = 0; i < sizeof(GLYPHS) / sizeof(GLYPHS[0]); i++)
     if (GLYPHS[i].ch == c)
       return &GLYPHS[i];
@@ -251,7 +253,7 @@ static GfxImage *lbl_score, *lbl_best, *lbl_medal, *lbl_new, *lbl_ok, *lbl_play,
     *lbl_scores, *lbl_resume, *lbl_pause, *lbl_tap, *lbl_hint_title,
     *lbl_hint_play, *lbl_hint_over, *lbl_hint_pause;
 static GfxImage *lbl_thr[4];
-static GfxImage *img_settings, *lbl_settings, *lbl_back, *lbl_row[3];
+static GfxImage *img_settings, *lbl_settings, *lbl_back, *lbl_credit, *lbl_row[3];
 static GfxImage *val_skin[4], *val_bg[3], *val_snd[2];
 
 static int img_w(const GfxImage *im) { return im->w; }
@@ -488,6 +490,7 @@ static void build_images(void) {
   img_settings = text_img("SETTINGS", 3, 2, TT, TB, C_OUT);
   lbl_settings = text_img("SETTINGS", 2, 1, 0xFFFFFF, 0xFFFFFF, C_OUT);
   lbl_back = text_img("BACK", 2, 1, 0xFFFFFF, 0xFFFFFF, C_OUT);
+  lbl_credit = text_img("CREDIT MONTA0127", 1, 1, 0xFFFFFF, 0xFFFFFF, C_OUT);
   {
     static const char *const rows[3] = {"BIRD", "BACKGROUND", "SOUND"};
     static const char *const sk[4] = {"RANDOM", "YELLOW", "BLUE", "RED"};
@@ -1273,10 +1276,7 @@ static void draw_bottom_now(void) {
                   r->y + (r->h - vals[i]->h) / 2 + dy);
       }
       draw_button(s, &BTN_BACK, 0xFFB43C, 0xF47A20, lbl_back);
-      gfx_print(s, cx - gfx_text_width(FONT_REGULAR, "Credit: Monta0127") / 2 + 1, 179,
-                FONT_REGULAR, C_OUT, "Credit: Monta0127");
-      gfx_print(s, cx - gfx_text_width(FONT_REGULAR, "Credit: Monta0127") / 2, 178,
-                FONT_REGULAR, COLOR_WHITE, "Credit: Monta0127");
+      draw_centered(s, lbl_credit, cx, 214); // on the ground, at the bottom
       break;
     }
     case ST_SCORES:
