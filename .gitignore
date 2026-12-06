@@ -1,0 +1,4 @@
+host/build/
+*.ppm
+.DS_Store
+FlappyBird.bin
